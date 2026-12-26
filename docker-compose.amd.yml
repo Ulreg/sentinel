@@ -1,0 +1,11 @@
+services:
+  ollama:
+    image: ollama/ollama:rocm
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-986}"
+    environment:
+      OLLAMA_IGPU_ENABLE: "1"
